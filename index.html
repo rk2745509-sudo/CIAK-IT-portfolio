@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIAK IT - Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Enable smooth scrolling for the whole page */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f5f5f5;
+  overflow-x: hidden; 
+}
+
+/* NAVBAR */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: #fff;
+  position: relative;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-weight: bold;
+  font-size: 24px;
+}
+
+.logo span {
+  font-family: 'Poppins', sans-serif;
+  color: #2d6cdf;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+nav ul li {
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+nav ul li:hover {
+  color: #2d6cdf;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.btn {
+  padding: 10px 20px;
+  background: #2d6cdf;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background 0.3s;
+}
+
+.btn:hover {
+  background: #1a52b8;
+}
+
+/* Hamburger Menu Icon */
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #333;
+}
+
+/* HERO */
+.hero {
+  padding: 80px 60px;
+}
+
+.hero small {
+  color: #2d6cdf;
+  letter-spacing: 2px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 60px;
+  line-height: 1.2;
+  margin: 20px 0;
+}
+
+.hero h1 span {
+  color: #2d6cdf;
+}
+
+.hero p {
+  color: #666;
+  margin-bottom: 30px;
+  font-size: 16px;
+  max-width: 600px;
+}
+
+.hero .buttons {
+  display: flex;
+  gap: 20px;
+}
+
+.btn-outline {
+  border: 1px solid #000;
+  padding: 10px 20px;
+  border-radius: 20px;
+  background: none;
+  cursor: pointer;
+  font-size: 15px;
+  transition: all 0.3s;
+}
+
+.btn-outline:hover {
+  background: #000;
+  color: #fff;
+}
+
+/* PORTFOLIO */
+.portfolio {
+  padding: 60px;
+  text-align: center;
+}
+
+.portfolio h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+}
+
+.cards {
+  padding: 0 60px 60px 60px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  position: relative;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  display: block;
+}
+
+.card:hover img {
+  transform: scale(1.1);
+}
+
+/* OVERLAY */
+.overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.card:hover .overlay {
+  opacity: 1;
+}
+
+.overlay p {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.overlay h3 {
+  font-size: 20px;
+  margin-top: 5px;
+}
+
+/* LIGHTBOX STYLE */
+#lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+#lightbox img {
+  max-width: 90%;
+  max-height: 90vh;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  object-fit: contain;
+}
+
+#lightbox .close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 40px;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#lightbox .close:hover {
+  color: #2d6cdf;
+}
+
+/* CONTACT */
+.contact {
+  padding: 80px 60px;
+  text-align: center;
+  background: #fff;
+}
+
+.contact h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+}
+
+.contact p {
+  margin: 20px auto;
+  color: #666;
+  max-width: 600px;
+}
+
+.contact .buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+/* FOOTER NEW STYLES */
+footer {
+  background: #111111; 
+  color: #fff;
+  padding: 70px 60px 30px 60px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr; 
+  gap: 50px;
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-weight: bold;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.footer-logo span {
+  font-family: 'Poppins', sans-serif;
+  color: #2d6cdf;
+}
+
+footer h3 {
+  margin-bottom: 30px;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.footer-grid > div > p {
+  color: #cccccc;
+  margin-bottom: 18px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Hover effects for Quick Links */
+.quick-links p {
+  transition: color 0.3s;
+}
+.quick-links p:hover {
+  color: #2d6cdf;
+}
+
+/* =========================================
+   CONTACT INFO SECTION (CLICKABLE LINKS)
+   ========================================= */
+.contact-info p {
+  display: flex;
+  align-items: center;
+  gap: 15px; 
+  margin-bottom: 22px; 
+  color: #cccccc;
+  font-size: 15px;
+}
+
+.contact-info i {
+  font-size: 18px; 
+  width: 25px; 
+  text-align: center;
+  color: #dddddd; 
+}
+
+/* Makes the text inside the contact info clickable and styles it */
+.contact-info a {
+  color: #cccccc;
+  text-decoration: none; /* Removes underline */
+  transition: color 0.3s;
+}
+
+.contact-info a:hover {
+  color: #2d6cdf; /* Changes to blue when hovered */
+}
+
+/* Footer Bottom Area */
+.bottom {
+  text-align: center;
+  margin-top: 60px;
+  padding-top: 25px;
+  border-top: 1px solid #333;
+  color: #888;
+  font-size: 14px;
+}
+
+/* MEDIA QUERIES */
+@media (max-width: 992px) {
+  .hero h1 { font-size: 48px; }
+  nav { padding: 20px 40px; }
+  .hero, .portfolio, .cards, .contact { padding-left: 40px; padding-right: 40px; }
+  footer { padding: 50px 40px 20px 40px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; } 
+}
+
+@media (max-width: 768px) {
+  nav { padding: 15px 20px; flex-wrap: wrap; }
+  .menu-toggle { display: block; }
+  .nav-right { display: none; }
+  
+  nav ul {
+    display: none; 
+    width: 100%;
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+    padding-top: 20px;
+    padding-bottom: 10px;
+  }
+  nav ul.active { display: flex; }
+
+  .hero { padding: 50px 20px; text-align: center; }
+  .hero p { margin: 0 auto 30px auto; }
+  .hero h1 { font-size: 38px; }
+  .hero .buttons { justify-content: center; flex-direction: column; gap: 15px; }
+
+  .portfolio { padding: 50px 20px 30px 20px; }
+  .cards { padding: 0 20px 50px 20px; }
+  .contact { padding: 60px 20px; }
+  footer { padding: 50px 20px 20px 20px; }
+
+  .contact .buttons { flex-direction: column; gap: 15px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 40px;} 
+}
+</style>
+</head>
+
+<body>
+
+<nav id="home">
+  <div class="logo">CIAK <span>IT</span></div>
+  
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+  <ul id="nav-links">
+    <li onclick="scrollToSection('home')">Home</li>
+    <li onclick="scrollToSection('contact')">About</li>
+    <li onclick="scrollToSection('portfolio')">Services</li>
+    
+    <li class="mobile-only-btn" style="margin-top: 10px;">
+      <button class="btn" style="width: 100%;" onclick="scrollToSection('contact')">Hire Me</button>
+    </li>
+  </ul>
+
+  <div class="nav-right">
+    <button class="btn" onclick="scrollToSection('contact')">Hire Me</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <small>DESIGNED FOR YOUR SUCCESS</small>
+  <h1>Creative Graphic<br>Designer & <span>UI/UX</span><br><span>Designer</span></h1>
+  <p>Social Media Posters · Website Development · UI/UX Design.<br>
+     Delivering premium creative solutions for global clients.</p>
+
+  <div class="buttons">
+    <button class="btn" onclick="scrollToSection('portfolio')">View Portfolio →</button>
+    <button class="btn-outline" onclick="scrollToSection('contact')">Hire Me</button>
+  </div>
+</section>
+
+<div class="portfolio" id="portfolio">
+  <h2>Portfolio</h2>
+</div>
+<div class="cards">
+
+  <div class="card" onclick="openLightbox(this.querySelector('img').src)">
+    <img src="WhatsApp Image 2026-03-24 at 9.03.54 AM (1).jpeg" alt="Digital Marketing Agency">
+    <div class="overlay">
+      <p>Poster Design</p>
+      <h3>Digital Marketing Agency</h3>
+    </div>
+  </div>
+
+  <div class="card" onclick="openLightbox(this.querySelector('img').src)">
+    <img src="WhatsApp Image 2026-03-24 at 9.03.54 AM.jpeg" alt="Food & Drink Menu">
+    <div class="overlay">
+      <p>Poster Design</p>
+      <h3>Food & Drink Menu</h3>
+    </div>
+  </div>
+
+  <div class="card" onclick="openLightbox(this.querySelector('img').src)">
+    <img src="WhatsApp Image 2026-03-24 at 9.03.53 AM.jpeg" alt="Social Media">
+    <div class="overlay">
+      <p>Restaurant Promotion</p>
+      <h3>Social Media</h3>
+    </div>
+  </div>
+
+  <div class="card" onclick="openLightbox(this.querySelector('img').src)">
+    <img src="WhatsApp Image 2026-03-24 at 9.03.55 AM.jpeg" alt="UI/UX Design">
+    <div class="overlay">
+      <p>Freelance Services</p>
+      <h3>UI/UX Design</h3>
+    </div>
+  </div>
+
+</div>
+
+<div id="lightbox" onclick="closeLightbox()">
+  <span class="close">&times;</span>
+  <img id="lightbox-img" onclick="event.stopPropagation()" alt="Enlarged Portfolio View">
+</div>
+
+<section class="contact" id="contact">
+  <h2>Let's Work Together</h2>
+  <p>Your search for a digital marketing company ends here. We are CIAK IT Software Solution — committed to your growth.</p>
+
+  <div class="buttons">
+    <button class="btn" onclick="window.open('https://wa.me/919342980351', '_blank')">WhatsApp: +91 9342980351</button>
+    <button class="btn-outline" onclick="window.location.href='mailto:ctkishore050@gmail.com'">ctkishore050@gmail.com</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">CIAK <span>IT</span></div>
+      <p style="max-width: 90%;">CIAK IT Software Solution. Premium graphic design & UI/UX services for global clients.</p>
+    </div>
+    
+    <div class="quick-links">
+      <h3>QUICK LINKS</h3>
+      <p style="cursor: pointer;" onclick="scrollToSection('home')">Home</p>
+      <p style="cursor: pointer;" onclick="scrollToSection('contact')">About</p>
+      <p style="cursor: pointer;" onclick="scrollToSection('portfolio')">Services</p>
+    </div>
+    
+    <div class="contact-info">
+      <h3>CONTACT</h3>
+      <p>
+        <i class="fa-regular fa-comment-dots"></i> 
+        <a href="https://wa.me/919342980351" target="_blank">+91 9342980351</a>
+      </p>
+      <p>
+        <i class="fa-solid fa-phone"></i> 
+        <a href="tel:+919342980351">+91 9342980351</a>
+      </p>
+      <p>
+        <i class="fa-regular fa-envelope"></i> 
+        <a href="mailto:ctkishore050@gmail.com">ctkishore050@gmail.com</a>
+      </p>
+      <p>
+        <i class="fa-solid fa-globe"></i> 
+        <a href="http://www.ciakitsoftware.com" target="_blank">www.ciakitsoftware.com</a>
+      </p>
+    </div>
+  </div>
+  
+  <div class="bottom">
+    © 2026 CIAK IT Software Solution. All rights reserved.
+  </div>
+</footer>
+
+<script>
+// Scroll to Section Function
+function scrollToSection(sectionId) {
+  const section = document.getElementById(sectionId);
+  if (section) {
+    section.scrollIntoView({ behavior: 'smooth' });
+    
+    // Close mobile menu after clicking a link
+    const navLinks = document.getElementById("nav-links");
+    if (navLinks.classList.contains("active")) {
+      navLinks.classList.remove("active");
+    }
+  }
+}
+
+// Lightbox Functions
+function openLightbox(src){
+  document.getElementById("lightbox").style.display = "flex";
+  document.getElementById("lightbox-img").src = src;
+}
+
+function closeLightbox(){
+  document.getElementById("lightbox").style.display = "none";
+}
+
+// Mobile Menu Toggle Function
+function toggleMenu() {
+  const navLinks = document.getElementById("nav-links");
+  navLinks.classList.toggle("active");
+}
+
+// Hide extra mobile button on desktop via JS/CSS logic
+window.addEventListener('resize', function() {
+  const mobileBtn = document.querySelector('.mobile-only-btn');
+  if(window.innerWidth > 768) {
+    mobileBtn.style.display = 'none';
+  } else {
+    mobileBtn.style.display = 'block';
+  }
+});
+
+// Trigger once on load
+if(window.innerWidth > 768) document.querySelector('.mobile-only-btn').style.display = 'none';
+</script>
+
+</body>
+</html>
